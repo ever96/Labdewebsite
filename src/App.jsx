@@ -723,7 +723,8 @@ function Privacidad() {
         </ul>
 
         <h2>Cookies</h2>
-        <p>Para saber cuántas personas visitan el sitio usamos Vercel Web Analytics, que mide visitas de forma anónima y sin cookies. Además, usamos solo cookies necesarias para el funcionamiento: <code>tape_sesion</code> (tu sesión, 30 días), <code>tape_anon</code> (el contador de preguntas sin cuenta) y <code>tape_google</code> (temporal, unos minutos, mientras ingresás con Google). No usamos cookies de publicidad ni de seguimiento.</p>
+        <p>Para mejorar TAPE registramos cómo se usa: las preguntas que se escriben, qué partes de la herramienta se usan, el tiempo de uso, las valoraciones de las respuestas y de dónde llegan las visitas. Esos datos se guardan en la base de datos de TAPE, solo los ve el equipo de LabDE, no se venden ni se comparten con terceros, y los usamos para mejorar las respuestas y medir el uso. No registramos el contenido de los archivos que subís: se procesan en tu navegador.</p>
+        <p>Para saber cuántas personas visitan el sitio usamos además Vercel Web Analytics, que mide visitas de forma anónima y sin cookies. Además, usamos solo cookies necesarias para el funcionamiento: <code>tape_sesion</code> (tu sesión, 30 días), <code>tape_anon</code> (el contador de preguntas sin cuenta) y <code>tape_google</code> (temporal, unos minutos, mientras ingresás con Google). No usamos cookies de publicidad ni de seguimiento.</p>
 
         <h2>Cuánto tiempo los conservamos</h2>
         <p>Mientras tengas una cuenta. Podés borrar tu historial desde TAPE en cualquier momento («Borrar historial»). Si querés que borremos tu cuenta y todos tus datos, escribinos y lo hacemos.</p>
