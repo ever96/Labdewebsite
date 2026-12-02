@@ -1,6 +1,7 @@
 // LabDE · Laboratorio de Desarrollo Económico — sitio en un solo componente (estilos incluidos).
 // Paleta negro, gris y blanco. Fondo animado: una red de partículas que se conectan y difunden capacidades (la idea del espacio de productos).
 import React, { useEffect, useRef, useState } from "react";
+import { cambiarIdioma, idiomaActual } from './idioma.js';
 import { Analytics } from "@vercel/analytics/react";
 import {
   ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, Check, Cpu, FlaskConical, Lightbulb, Mail, Menu, Network, Orbit, Plus, Sparkles, Telescope, X,
@@ -66,6 +67,9 @@ button { font: inherit; color: inherit; }
 .l-marca i b { color: var(--negro); font-size: 12px; letter-spacing: 0; }
 .l-cab.clara .l-marca i b { color: var(--blanco); }
 .l-nav { display: flex; gap: 4px; margin-left: auto; }
+.l-idioma { display: inline-flex; border: 1px solid rgba(127,127,127,.35); border-radius: 999px; overflow: hidden; margin: 0 6px; }
+.l-idioma button { background: none; border: 0; padding: 4px 9px; font: inherit; font-size: 12px; font-weight: 600; color: inherit; opacity: .6; cursor: pointer; }
+.l-idioma button.activo { opacity: 1; background: rgba(127,127,127,.22); }
 .l-nav a { padding: 8px 12px; border-radius: 999px; font-size: 14px; opacity: .78; transition: opacity .2s, background .2s; }
 .l-nav a:hover { opacity: 1; background: rgba(127,127,127,.14); }
 .l-cta { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; font-size: 14px; font-weight: 500; background: var(--blanco); color: var(--negro); transition: transform .2s, opacity .2s; white-space: nowrap; }
@@ -540,6 +544,7 @@ function Sitio() {
         <div className="l-cont">
           <Marca />
           <nav className="l-nav" aria-label="Navegación principal">{nav.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
+          <span className="l-idioma" data-no-traducir role="group" aria-label="Idioma">{['es', 'pt'].map((l) => <button key={l} type="button" className={idiomaActual() === l ? 'activo' : ''} aria-pressed={idiomaActual() === l} onClick={() => idiomaActual() !== l && cambiarIdioma(l)}>{l.toUpperCase()}</button>)}</span>
           <a className="l-cta" href={TAPE_URL}>Probar TAPE <ArrowUpRight size={15} /></a>
           <button className="l-menu-b" onClick={() => setMenu(!menu)} aria-label={menu ? "Cerrar menú" : "Abrir menú"} aria-expanded={menu}>{menu ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
