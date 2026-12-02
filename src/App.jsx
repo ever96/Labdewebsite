@@ -40,6 +40,7 @@ const METODO = [
   { n: "03", t: "Software que se usa", d: "Lo convertimos en herramientas simples, con IA, que muestran la evidencia y sus límites." },
 ];
 
+const DEMO_PT = ['Onde instalar uma fábrica de embalagens plásticas?', 'O que San Alberto pode desenvolver?', 'Onde investir em energia para abrir atividades?'];
 const DEMO = [
   { q: "¿Dónde instalar una fábrica de envases plásticos?", a: "134 distritos están listos; a 74 les falta una sola cosa.", k: [["Listos", "134"], ["Falta una cosa", "74"], ["Faltan varias", "54"]], semilla: 3 },
   { q: "¿Qué puede desarrollar San Alberto?", a: "10 actividades nuevas podrían instalarse con lo que ya tiene.", k: [["Actividades nuevas", "10"], ["Ya produce", "10"], ["Lo que más destraba", "Educación"]], semilla: 7 },
@@ -460,7 +461,7 @@ function Demo() {
   const [fase, setFase] = useState("escribe");
   const ej = DEMO[k];
   useEffect(() => {
-    const q = DEMO[k].q;
+    const q = idiomaActual() === 'pt' ? DEMO_PT[k] : DEMO[k].q; // D196: la pregunta que se escribe letra por letra ya va en portugués (no pasa por el traductor)
     const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (quieto) { setEscrito(q); setFase("responde"); return; }
     let i = 0; let espera = 0; setEscrito(""); setFase("escribe");
@@ -482,7 +483,7 @@ function Demo() {
     <div className="l-demo" aria-label="Ejemplo de conversación con TAPE">
       <div className="l-demo-bar"><i /><i /><i /><span>TAPE · Preguntale a TAPE</span></div>
       <div className="l-demo-c">
-        <div className="l-burb">{escrito}{fase === "escribe" && <span className="cursor" />}</div>
+        <div className="l-burb" data-no-traducir>{escrito}{fase === "escribe" && <span className="cursor" />}</div>
         <div className={`l-resp${fase === "responde" ? " on" : ""}`}>
           <span className="l-av">T</span>
           <div className="l-resp-c">
