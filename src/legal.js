@@ -10,7 +10,7 @@ export const LEGAL = {
   PRECIO: "USD 20 por mes",
   REEMBOLSO_DIAS: "7",                                   // días corridos desde la activación del Pro (la ley da 7 días y, como mínimo, 5 días hábiles)
   REEMBOLSO_ACREDITACION: "hasta 5 días hábiles",        // lo informó dLocal GO (2026-12): puede demorar hasta 5 días hábiles
-  SOPORTE_RESPUESTA: "[PENDIENTE: plazo de respuesta del soporte, en días hábiles]",
+  SOPORTE_RESPUESTA: "3 días hábiles",
   FECHA_ACTUALIZACION: "16 de diciembre de 2026",
   SEDECO_EMAIL: "info@sedeco.gov.py",
   SEDECO_WEB: "sedeco.gov.py",
