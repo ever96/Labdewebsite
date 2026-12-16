@@ -1,4 +1,4 @@
-// Términos y condiciones de compra de TAPE Pro (/terminos) y pie legal con los datos del titular.
+// Términos y condiciones de compra de TAPE Pro (/terminos) y pie legal con el contacto.
 // Los datos variables salen de legal.js. Texto basado en la Ley 1334/98 (Defensa del Consumidor) y la Ley 4868/13 (Comercio Electrónico).
 import React from "react";
 import { LEGAL as L, pendiente } from "./legal.js";
@@ -9,9 +9,7 @@ const V = ({ k }) => (pendiente(L[k]) ? <mark className="l-pend">{L[k]}</mark> :
 export function PieLegal({ enlaces = true }) {
   return (
     <div className="l-legalpie" data-no-traducir>
-      <span>Titular: {L.TITULAR_NOMBRE} · Doc. {L.TITULAR_DOCUMENTO}</span>
-      <span>{L.DOMICILIO}</span>
-      <span>Tel. <a href={`tel:${L.TELEFONO_LINK}`}>{L.TELEFONO}</a> · <a href={`mailto:${L.CONTACTO_EMAIL}`}>{L.CONTACTO_EMAIL}</a></span>
+      <span>Contacto: <a href={`mailto:${L.CONTACTO_EMAIL}`}>{L.CONTACTO_EMAIL}</a></span>
       {enlaces && <span><a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a></span>}
     </div>
   );
@@ -27,7 +25,7 @@ export function Terminos() {
       <p>Estos términos regulan la compra de la suscripción <b>TAPE Pro</b> y el uso del servicio TAPE (<a href="/tape/">labdesarrollo.lat/tape</a>). Al crear tu cuenta, marcar «Acepto los Términos y condiciones» y suscribirte, declarás haberlos leído y aceptado.</p>
 
       <h2>1. Titular del servicio</h2>
-      <p>TAPE es un servicio del Laboratorio de Desarrollo Económico (LabDE), a cargo de <b><V k="TITULAR_NOMBRE" /></b>, documento de identidad <b><V k="TITULAR_DOCUMENTO" /></b>, con domicilio en <V k="DOMICILIO" />. Teléfono: <a href={`tel:${L.TELEFONO_LINK}`}><V k="TELEFONO" /></a>. Correo para consultas y reclamos: {mailto}. Estos son los datos con los que el titular está registrado en dLocal GO.</p>
+      <p>TAPE es un servicio del Laboratorio de Desarrollo Económico (LabDE), Paraguay. Correo para consultas y reclamos: {mailto}.</p>
 
       <h2>2. Qué se vende</h2>
       <p>TAPE es una herramienta de consulta con inteligencia artificial sobre la economía y el territorio de Paraguay. Tiene un nivel gratuito (hasta 10 preguntas sin registro y 20 por día con cuenta gratuita) con las funciones básicas: datos puntuales, panorama del país, dónde producir, mi territorio, inversión pública, política industrial, centro educativo, cadenas, mercado, formación y análisis.</p>
