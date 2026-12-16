@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { cambiarIdioma, idiomaActual } from './idioma.js';
 import { Analytics } from "@vercel/analytics/react";
+import { Terminos, PieLegal } from "./Terminos.jsx";
 import {
   ArrowDown, ArrowRight, ArrowUp, ArrowUpRight, BrainCircuit, Check, Cpu, FlaskConical, Lightbulb, Mail, Menu, Network, Orbit, Plus, Sparkles, Telescope, X,
 } from "lucide-react";
@@ -255,6 +256,11 @@ button { font: inherit; color: inherit; }
 .l-pie .l-cont { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: center; }
 .l-pie .l-marca { color: var(--blanco); }
 .l-pie nav { display: flex; gap: 18px; flex-wrap: wrap; } .l-pie nav a:hover { color: var(--blanco); }
+.l-pie a:hover { color: var(--blanco); }
+.l-legalpie { display: flex; flex-direction: column; gap: 4px; font-size: 13px; line-height: 1.5; flex-basis: 100%; padding-top: 18px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }
+.l-legalpie a { text-decoration: underline; text-underline-offset: 2px; }
+.l-pie-legal .l-legalpie { border-top: 0; padding-top: 0; margin-top: 0; }
+.l-pend { background: #fff3a3; color: #5b4a00; padding: 0 4px; border-radius: 4px; }
 .l-arriba { width: 40px; height: 40px; border-radius: 50%; border: 1px solid rgba(255,255,255,.2); background: none; color: var(--blanco); display: grid; place-items: center; cursor: pointer; }
 
 /* Privacidad */
@@ -688,7 +694,8 @@ function Sitio() {
         <div className="l-cont">
           <Marca />
           <nav aria-label="Pie de página">{nav.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
-          <span>© {new Date().getFullYear()} LabDE · Desde Paraguay · <a href="/privacidad">Privacidad</a></span>
+          <span>© {new Date().getFullYear()} LabDE · Desde Paraguay · <a href="/terminos">Términos y condiciones</a> · <a href="/privacidad">Privacidad</a></span>
+          <PieLegal enlaces={false} />
           <button className="l-arriba" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Volver arriba"><ArrowUp size={17} /></button>
         </div>
       </footer>
@@ -741,11 +748,25 @@ function Privacidad() {
         <h2>Cambios</h2>
         <p>Si cambiamos esta política, actualizaremos la fecha de arriba. Si el cambio es importante, lo avisaremos en TAPE.</p>
       </main>
+      <footer className="l-pie l-pie-legal"><div className="l-cont"><PieLegal /></div></footer>
+    </>
+  );
+}
+
+// ---------- Términos y condiciones de compra (/terminos) ----------
+function PaginaTerminos() {
+  useEffect(() => { document.title = "Términos y condiciones · LabDE"; window.scrollTo(0, 0); }, []);
+  return (
+    <>
+      <style>{css}</style>
+      <header className="l-cab clara"><div className="l-cont"><a className="l-marca" href="/" aria-label="LabDE, inicio"><i><b>DE</b></i>LabDE</a><a className="l-cta" href={TAPE_URL} style={{ marginLeft: "auto" }}>Probar TAPE <ArrowUpRight size={15} /></a></div></header>
+      <Terminos />
+      <footer className="l-pie l-pie-legal"><div className="l-cont"><PieLegal /></div></footer>
     </>
   );
 }
 
 export default function App() {
   const ruta = typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") : "";
-  return <>{ruta === "/privacidad" ? <Privacidad /> : <Sitio />}<Analytics /></>;
+  return <>{ruta === "/privacidad" ? <Privacidad /> : ruta === "/terminos" ? <PaginaTerminos /> : <Sitio />}<Analytics /></>;
 }
