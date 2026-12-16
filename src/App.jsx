@@ -9,7 +9,7 @@ import {
 
 // TAPE: en producción vive en el mismo dominio, en /tape (vercel.json la trae del proyecto tape-saas); en desarrollo, en el puerto 5173.
 const TAPE_URL = import.meta.env.VITE_TAPE_URL || (import.meta.env.PROD ? "/tape/" : "http://127.0.0.1:5173/");
-const CONTACTO = "labdepy@gmail.com";
+const CONTACTO = "contact@labdesarrollo.lat";
 
 // Cada tarjeta muestra el título y una línea; el texto completo aparece al pasar el mouse o al tocarla.
 const COMO = [
