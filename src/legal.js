@@ -1,17 +1,19 @@
 // Datos variables de los Términos y condiciones y del pie legal. Es el ÚNICO lugar donde se cambian: el texto de /terminos y el pie los leen de acá.
 // Un valor que empieza con «[PENDIENTE» se muestra resaltado en la página para que no se publique sin completar.
 export const LEGAL = {
+  RESPONSABLE_NOMBRE: "Joaquín Sostoa",
+  RESPONSABLE_RUC: "4488164-9",
   CONTACTO_EMAIL: "contact@labdesarrollo.lat",
   PRECIO: "USD 20 por mes",
   REEMBOLSO_DIAS: "7",                                   // días corridos desde la activación del Pro (la ley da 7 días y, como mínimo, 5 días hábiles)
   REEMBOLSO_ACREDITACION: "hasta 5 días hábiles",        // lo informó dLocal GO (2026-12): puede demorar hasta 5 días hábiles
   SOPORTE_RESPUESTA: "3 días hábiles",
-  FECHA_ACTUALIZACION: "16 de diciembre de 2026",
+  FECHA_ACTUALIZACION: "17 de diciembre de 2026",
   SEDECO_EMAIL: "info@sedeco.gov.py",
   SEDECO_WEB: "sedeco.gov.py",
   MIC_EMAIL: "consultas@mic.gov.py",
   MIC_WEB: "mic.gov.py",
-  VERSION: "2026-12-16",                                 // la registra TAPE al aceptar; cámbiala cada vez que cambie el texto
+  VERSION: "2026-12-17",                                 // la registra TAPE al aceptar; cámbiala cada vez que cambie el texto
   FUENTE_A_CITAR: "TAPE LabDE",
 };
 
