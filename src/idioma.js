@@ -1,14 +1,15 @@
 // Copia de tape-saas/src/idioma.js (D196): misma preferencia de idioma y mismo servicio de traducción que TAPE (/tape/api/traducir).
-// Idioma de la interfaz (D196): español o portugués de Brasil. Sin tocar cada pantalla: un traductor recorre los textos visibles
+// Idioma de la interfaz (D196): español, portugués de Brasil o inglés. Sin tocar cada pantalla: un traductor recorre los textos visibles
 // (y los que React va cambiando), los busca en el diccionario (src/i18n/pt.json + lo ya traducido en este navegador) y pide al servidor
 // los que faltan, que los traduce el modelo una sola vez. Las cifras se separan del texto, así «8.355 unidades» y «12 unidades» son la misma frase.
 // Lo mismo usa la página de LabDE. Las respuestas del chat no pasan por acá: el modelo ya las escribe en el idioma elegido.
 const CLAVE = 'tape-idioma';
-const CACHE = 'tape-pt-v1';
+const cacheDe = (l) => `tape-${l}-v1`; // la misma que usa TAPE
+export const IDIOMAS = ['es', 'pt', 'en'];
 const NUM = /\d+(?:[.,]\d+)*/g;
 
 export function idiomaActual() {
-  try { const g = localStorage.getItem(CLAVE); if (g === 'es' || g === 'pt') return g; } catch { /* sin almacenamiento */ }
+  try { const g = localStorage.getItem(CLAVE); if (IDIOMAS.includes(g)) return g; } catch { /* sin almacenamiento */ }
   return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'es';
 }
 
@@ -22,13 +23,15 @@ const rellenar = (p, nums) => p.replace(/\{(\d+)\}/g, (m, k) => (nums[+k] !== un
 const LETRAS = /[A-Za-zÁÉÍÓÚÜáéíóúüÑñ]{2}/;
 const TODO_MAYUS = /^[^a-záéíóúüñ]*$/; // «ASUNCION», «S40», «HS4»: nombres y códigos, no se traducen
 
-export function iniciarTraduccion({ diccionario = {}, endpoint = '/tape/api/traducir', omitir = '' } = {}) {
-  if (idiomaActual() !== 'pt' || typeof document === 'undefined') return;
-  document.documentElement.lang = 'pt-BR';
+export function iniciarTraduccion({ diccionarios = {}, endpoint = '/tape/api/traducir', omitir = '' } = {}) {
+  const idioma = idiomaActual();
+  if (idioma === 'es' || typeof document === 'undefined') return;
+  const CACHE = cacheDe(idioma); const diccionario = diccionarios[idioma] ?? {};
+  document.documentElement.lang = idioma === 'pt' ? 'pt-BR' : 'en';
   const SALTEAR = `script, style, code, pre, textarea, input, select option[value=""], [data-no-traducir], [contenteditable="true"]${omitir ? `, ${omitir}` : ''}`;
   let guardado = {};
   try { guardado = JSON.parse(localStorage.getItem(CACHE) || '{}'); } catch { guardado = {}; }
-  const dic = { ...diccionario, ...guardado };
+  const dic = { ...guardado, ...diccionario }; // manda lo revisado, no lo que tradujo el modelo
   const propios = new WeakMap(); // nodo → texto que puso el traductor (para no volver a traducirlo)
   const esperando = new Map(); // plantilla → [aplicar]
   let temporizador = null; let enVuelo = 0;
@@ -55,7 +58,7 @@ export function iniciarTraduccion({ diccionario = {}, endpoint = '/tape/api/trad
     lote.forEach((p) => esperando.delete(p));
     enVuelo += 1;
     try {
-      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ textos: lote }) });
+      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ textos: lote, idioma }) });
       const { traducciones = {} } = r.ok ? await r.json() : {};
       for (const [p, fns] of pendientes) {
         const t = traducciones[p];
@@ -111,4 +114,4 @@ export function iniciarTraduccion({ diccionario = {}, endpoint = '/tape/api/trad
 }
 
 // Lo que el traductor guardó en este navegador (para pasarlo a src/i18n/pt.json).
-export function exportarTraducciones() { try { return JSON.parse(localStorage.getItem(CACHE) || '{}'); } catch { return {}; } }
+export function exportarTraducciones() { try { return JSON.parse(localStorage.getItem(cacheDe(idiomaActual())) || '{}'); } catch { return {}; } }

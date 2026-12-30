@@ -1,7 +1,7 @@
 // LabDE · Laboratorio de Desarrollo Económico — sitio en un solo componente (estilos incluidos).
 // Paleta negro, gris y blanco. Fondo animado: una red de partículas que se conectan y difunden capacidades (la idea del espacio de productos).
 import React, { useEffect, useRef, useState } from "react";
-import { cambiarIdioma, idiomaActual } from './idioma.js';
+import { IDIOMAS, cambiarIdioma, idiomaActual } from './idioma.js';
 import { Analytics } from "@vercel/analytics/react";
 import { Terminos, PieLegal } from "./Terminos.jsx";
 import {
@@ -42,6 +42,7 @@ const METODO = [
 ];
 
 const DEMO_PT = ['Onde instalar uma fábrica de embalagens plásticas?', 'O que San Alberto pode desenvolver?', 'Onde investir em energia para abrir atividades?'];
+const DEMO_EN = ['Where should I set up a plastic packaging factory?', 'What can San Alberto develop?', 'Where should energy investment go to open up activities?'];
 const DEMO = [
   { q: "¿Dónde instalar una fábrica de envases plásticos?", a: "134 distritos están listos; a 74 les falta una sola cosa.", k: [["Listos", "134"], ["Falta una cosa", "74"], ["Faltan varias", "54"]], semilla: 3 },
   { q: "¿Qué puede desarrollar San Alberto?", a: "10 actividades nuevas podrían instalarse con lo que ya tiene.", k: [["Actividades nuevas", "10"], ["Ya produce", "10"], ["Lo que más destraba", "Educación"]], semilla: 7 },
@@ -435,6 +436,8 @@ function Rev({ children, d = 0, as: Tag = "div", className = "", ...resto }) {
 }
 
 // La frase se «enciende» palabra por palabra a medida que se baja.
+// En inglés la frase va entera: traducida palabra por palabra pierde el orden.
+const FRASE_EN = "We research the processes and the barriers of economic development, and turn them into software and artificial intelligence solutions for those who invest, produce and decide.";
 function FraseQueSeCompleta({ texto }) {
   const ref = useRef(null);
   const palabras = texto.split(" ");
@@ -450,7 +453,7 @@ function FraseQueSeCompleta({ texto }) {
     window.addEventListener("scroll", calc, { passive: true }); window.addEventListener("resize", calc);
     return () => { window.removeEventListener("scroll", calc); window.removeEventListener("resize", calc); };
   }, [palabras.length]);
-  return <p className="l-frase" ref={ref} aria-label={texto}>{palabras.map((x, i) => <React.Fragment key={i}><span className={i < hasta ? "on" : ""} aria-hidden="true">{x}</span>{" "}</React.Fragment>)}</p>;
+  return <p className="l-frase" ref={ref} aria-label={texto} data-no-traducir={idiomaActual() === "en" || undefined}>{palabras.map((x, i) => <React.Fragment key={i}><span className={i < hasta ? "on" : ""} aria-hidden="true">{x}</span>{" "}</React.Fragment>)}</p>;
 }
 
 // Demostración de TAPE: escribe una pregunta, muestra la respuesta con una tarjeta y pasa a la siguiente.
@@ -467,7 +470,7 @@ function Demo() {
   const [fase, setFase] = useState("escribe");
   const ej = DEMO[k];
   useEffect(() => {
-    const q = idiomaActual() === 'pt' ? DEMO_PT[k] : DEMO[k].q; // D196: la pregunta que se escribe letra por letra ya va en portugués (no pasa por el traductor)
+    const q = ({ pt: DEMO_PT, en: DEMO_EN })[idiomaActual()]?.[k] ?? DEMO[k].q; // D196: la pregunta que se escribe letra por letra ya va en su idioma (no pasa por el traductor)
     const quieto = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     if (quieto) { setEscrito(q); setFase("responde"); return; }
     let i = 0; let espera = 0; setEscrito(""); setFase("escribe");
@@ -551,7 +554,7 @@ function Sitio() {
         <div className="l-cont">
           <Marca />
           <nav className="l-nav" aria-label="Navegación principal">{nav.map(([t, h]) => <a key={h} href={h}>{t}</a>)}</nav>
-          <span className="l-idioma" data-no-traducir role="group" aria-label="Idioma">{['es', 'pt'].map((l) => <button key={l} type="button" className={idiomaActual() === l ? 'activo' : ''} aria-pressed={idiomaActual() === l} onClick={() => idiomaActual() !== l && cambiarIdioma(l)}>{l.toUpperCase()}</button>)}</span>
+          <span className="l-idioma" data-no-traducir role="group" aria-label="Idioma">{IDIOMAS.map((l) => <button key={l} type="button" className={idiomaActual() === l ? 'activo' : ''} aria-pressed={idiomaActual() === l} onClick={() => idiomaActual() !== l && cambiarIdioma(l)}>{l.toUpperCase()}</button>)}</span>
           <a className="l-cta" href={TAPE_URL}>Probar TAPE <ArrowUpRight size={15} /></a>
           <button className="l-menu-b" onClick={() => setMenu(!menu)} aria-label={menu ? "Cerrar menú" : "Abrir menú"} aria-expanded={menu}>{menu ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
@@ -585,7 +588,7 @@ function Sitio() {
         <section className="l-sec" id="que">
           <div className="l-cont">
             <Rev><div className="l-etq">Qué hacemos</div></Rev>
-            <FraseQueSeCompleta texto="Investigamos los procesos y las barreras del desarrollo económico, y los convertimos en soluciones de software e inteligencia artificial para quienes invierten, producen y deciden." />
+            <FraseQueSeCompleta texto={idiomaActual() === "en" ? FRASE_EN : "Investigamos los procesos y las barreras del desarrollo económico, y los convertimos en soluciones de software e inteligencia artificial para quienes invierten, producen y deciden."} />
             <div className="l-frase-pie">
               <Rev d={1}><div><b>Para quien invierte y produce</b>Dónde producir y qué condiciones de costos y logística ofrece cada lugar.</div></Rev>
               <Rev d={2}><div><b>Para el sector público y las comunidades</b>Qué actividades puede desarrollar cada territorio, qué le falta para lograrlo y quién puede resolverlo. Dónde una inversión abre más oportunidades y eleva su complejidad económica.</div></Rev>
