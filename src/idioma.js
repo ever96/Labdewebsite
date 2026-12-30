@@ -3,14 +3,19 @@
 // (y los que React va cambiando), los busca en el diccionario (src/i18n/pt.json + lo ya traducido en este navegador) y pide al servidor
 // los que faltan, que los traduce el modelo una sola vez. Las cifras se separan del texto, así «8.355 unidades» y «12 unidades» son la misma frase.
 // Lo mismo usa la página de LabDE. Las respuestas del chat no pasan por acá: el modelo ya las escribe en el idioma elegido.
-const CLAVE = 'tape-idioma';
+import { idiomaDelNavegador } from './detectarIdioma.js';
+
+const CLAVE = 'tape-idioma'; const ESCRITO = 'tape-idioma-escrito';
 const cacheDe = (l) => `tape-${l}-v1`; // la misma que usa TAPE
 export const IDIOMAS = ['es', 'pt', 'en'];
 const NUM = /\d+(?:[.,]\d+)*/g;
 
+/** Lo elegido con el botón; si no, el idioma en que escribió en TAPE; si no, el del navegador (D264). */
 export function idiomaActual() {
-  try { const g = localStorage.getItem(CLAVE); if (IDIOMAS.includes(g)) return g; } catch { /* sin almacenamiento */ }
-  return (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'es';
+  try { for (const k of [CLAVE, ESCRITO]) { const g = localStorage.getItem(k); if (IDIOMAS.includes(g)) return g; } } catch { /* sin almacenamiento */ }
+  if (typeof navigator === 'undefined' || typeof document === 'undefined') return 'es';
+  let zona = ''; try { zona = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { /* sin zona */ }
+  return idiomaDelNavegador(navigator.languages?.length ? [...navigator.languages] : [navigator.language], zona);
 }
 
 export function cambiarIdioma(l) {
